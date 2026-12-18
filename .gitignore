@@ -361,3 +361,36 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+# Images
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.webp
+*.bmp
+*.tif
+*.tiff
+*.svg
+*.ico
+*.heic
+*.heif
+*.raw
+*.avif
+*.ogg
+*.wav
+# Case insensitive variants
+*.JPG
+*.JPEG
+*.PNG
+*.GIF
+*.WEBP
+*.BMP
+*.TIF
+*.TIFF
+*.SVG
+*.ICO
+*.HEIC
+*.HEIF
+*.RAW
+*.AVIF
+*.OGG
