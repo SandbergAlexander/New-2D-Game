@@ -1,22 +1,40 @@
- 
-#include <iostream>
+ #include <iostream>
 #include "raylib.h"
-#include <string>
+ 
  
 class player
 {
 public:
-    int speed=250;
+   
     int gravit = 100;
+    int frameWidth = 32;
+    int frameHeight = 32;
+    int currentFrame = 0;
+    int frameCount = 4;
 
+    float frameTimer = 0;
+    float frameSpeed = 0.15;
+    Vector2 position = { 400, 300 };
+    float speed = 200;
+   
+    void Input(){
+    float ft = GetFrameTime();
+    if (IsKeyDown(KEY_RIGHT)) position.x += speed * ft;
+    if (IsKeyDown(KEY_LEFT))  position.x -= speed * ft;
+    if (IsKeyDown(KEY_UP))    position.y -= speed * ft;
+    if (IsKeyDown(KEY_DOWN))  position.y += speed * ft;
+    frameTimer += ft;
+    }
 };
 
 class GUI
 {
 public:
     void TextBox(const char* name) 
-    {
-        DrawText(name, 700, 550, 30, BLACK);
+    {  
+        DrawRectangle(700, 550, 700, 650, BLACK);
+        DrawText(name, 750, 550, 30, RED);
+
     }
 };
 
@@ -25,7 +43,7 @@ class GamePlay
 public:
     void platfom(const char* img )
     {
-
+      
     }
 };
 int main()
@@ -33,19 +51,24 @@ int main()
    InitWindow(800, 600, "Game");
    SetTargetFPS(60);
    
-   player * Player = new player;
-   GUI* GUIobj = new GUI;
- 
+   player Player;
+   GUI GUIobj;
+   Sound obj = LoadSound("a.ogg");
+   Texture2D player = LoadTexture("1.png");
+
+   InitAudioDevice(); 
+   PlaySound(obj);
    while (!WindowShouldClose())
     {
         BeginDrawing();
-        ClearBackground(RAYWHITE);
-        GUIobj->TextBox("hej");
+    //    ClearBackground(BLACK);
+        GUIobj.TextBox("hej");
+      
         DrawText("Hejö!", 300, 250, 30, BLACK);
         EndDrawing();
     }
  
     CloseWindow();
-    delete Player, GUIobj;
+ 
     return 0;
 }
