@@ -52,15 +52,23 @@ int main()
    SetTargetFPS(60);
    
    player Player;
-   GUI GUIobj;
+   GUI GUIobj;  
+   InitAudioDevice(); 
+
    Sound obj = LoadSound("a.ogg");
    Texture2D player = LoadTexture("1.png");
-
-   InitAudioDevice(); 
    PlaySound(obj);
+
+   SetSoundVolume(obj,1);
+  
    while (!WindowShouldClose())
     {
+        
+
         BeginDrawing();
+        DrawTexture(player,10,10,RAYWHITE);
+        DrawRectangle(100, 400, 400, 150, RED);
+
     //    ClearBackground(BLACK);
         GUIobj.TextBox("hej");
       
